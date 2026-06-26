@@ -1,0 +1,240 @@
+.mesas-container {
+  padding: 0;
+  width: 100%;
+}
+
+.mesas-top {
+  margin-bottom: 16px;
+}
+
+.mesas-container h1 {
+  font-size: 1.5rem;
+  color: var(--color-text);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.mesas-resumen {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.resumen-chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 0;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--color-border);
+}
+
+.resumen-chip.disponible {
+  background: var(--color-disponible-soft);
+  color: var(--color-disponible);
+  border-color: var(--color-disponible);
+}
+
+.resumen-chip.ocupada {
+  background: var(--color-ocupada-soft);
+  color: var(--color-ocupada);
+  border-color: var(--color-ocupada);
+}
+
+.resumen-chip.reservada {
+  background: var(--color-reservada-soft);
+  color: var(--color-reservada);
+  border-color: var(--color-reservada);
+}
+
+.mesas-filtros-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-bg);
+  padding: 0 0 16px;
+}
+
+/* Estados activos por filtro */
+.mesas-filtros .filtro-disponible.active {
+  background: var(--color-disponible);
+  border-color: var(--color-disponible);
+}
+
+.mesas-filtros .filtro-ocupada.active {
+  background: var(--color-ocupada);
+  border-color: var(--color-ocupada);
+}
+
+.mesas-filtros .filtro-reservada.active {
+  background: var(--color-reservada);
+  border-color: var(--color-reservada);
+}
+
+.mesas-grid-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.piso-section {
+  background: transparent;
+  padding: 24px 0 12px;
+  border: none;
+  border-top: 1px dashed var(--color-border);
+  border-radius: 0;
+}
+
+.piso-titulo {
+  color: var(--color-text-secondary);
+  margin-bottom: 16px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-family: var(--font-mono);
+}
+
+.mesas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.mesa-card {
+  min-height: 96px;
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s, border-color 0.2s;
+  box-shadow: var(--shadow-sm);
+  font-weight: 500;
+  user-select: none;
+  border: 1px solid var(--color-card-border-subtle);
+  font-family: inherit;
+  text-align: left;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mesa-card:active {
+  transform: scale(0.97);
+}
+
+.mesa-card.disponible {
+  background: var(--color-disponible-soft);
+  color: var(--color-disponible);
+  border: 1px solid var(--color-disponible);
+}
+
+.mesa-card.ocupada {
+  background: var(--color-ocupada-soft);
+  color: var(--color-ocupada);
+  border: 1px solid var(--color-ocupada);
+  border-left: 3px solid #e07b54;
+}
+
+.mesa-card.reservada {
+  background: var(--color-reservada-soft);
+  color: var(--color-reservada);
+  border: 1px solid var(--color-reservada);
+  border-left: 3px solid #6b9bd2;
+}
+
+.mesa-numero {
+  font-size: 2rem; /* Mobile default */
+  font-weight: 700;
+  font-family: var(--font-mono);
+  line-height: 1;
+}
+
+.mesa-estado {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  opacity: 0.7;
+}
+
+.mesa-capacidad {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  opacity: 0.7;
+  position: absolute;
+  top: 12px;
+  right: 14px;
+}
+
+.mesas-vacio {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--color-text-muted);
+}
+
+.mesas-loading {
+  text-align: center;
+  padding: 40px;
+  font-size: 16px;
+  color: var(--color-text-secondary);
+}
+
+.error-message {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+  text-align: center;
+  border-left: 3px solid var(--color-error);
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  .mesas-container h1 {
+    font-size: 1.75rem;
+  }
+
+  .mesas-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 14px;
+  }
+
+  .mesa-card {
+    min-height: 104px;
+    padding: 16px;
+  }
+
+  .mesa-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .mesa-numero {
+    font-size: 2.75rem; /* Desktop size */
+  }
+
+  .piso-section {
+    padding: 24px 0 16px;
+  }
+
+  .mesas-filtros-wrapper {
+    position: static;
+    padding-bottom: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mesas-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 16px;
+  }
+}
